@@ -300,13 +300,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
- auth.onAuthStateChanged(user => {
-  if (user) {
-    alert('Firebase login detected!');
-  } else {
-    console.log("No user logged in");
-  }
-});
+ 
 
 /* APP DATA */
 const STORE = 'love_healthy_complete_v2';
@@ -416,8 +410,8 @@ async function registerAccount(){
   save();
   openDashboard();
 
- }catch(error){
-  setMessage(error.message);
+}catch(error){
+ setMessage('Registration error: '+error.code+' - '+error.message);
  }
 }
 
@@ -725,8 +719,7 @@ async function saveProfile(){
 
  const currentUser=auth.currentUser;
 
-document.getElementById('profileMsg').textContent =
- currentUser ? 'Firebase user found.' : 'Firebase user is NULL.';
+ 
  if(!currentUser){
   document.getElementById('profileMsg').textContent=
    'Please log in first.';
