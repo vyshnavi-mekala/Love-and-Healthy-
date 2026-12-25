@@ -300,6 +300,14 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
+ auth.onAuthStateChanged(user => {
+  if (user) {
+    console.log("Logged in UID:", user.uid);
+    console.log("Email:", user.email);
+  } else {
+    console.log("No user logged in");
+  }
+});
 
 /* APP DATA */
 const STORE = 'love_healthy_complete_v2';
