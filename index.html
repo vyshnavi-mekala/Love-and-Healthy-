@@ -457,13 +457,13 @@ console.log('User document exists:', doc.exists);
  }
 }
 
-function openDashboard(){
+async function openDashboard(){
  document.getElementById('hello').textContent='Hello, '+user+'!';
  document.getElementById('roleBadge').textContent=
   role==='caregiver'?'CARE PARTNER':'PLAN MEMBER';
 
  show('app');
- fillProfile();
+ await fillProfile();
  fillPrefs();
  tab('today',document.querySelector('.tab'));
  render();
@@ -699,15 +699,40 @@ function deleteFood(type,index){
 }
 
 /* PROFILE */
-function fillProfile(){
- document.getElementById('pName').value=state.profile.name||'';
- document.getElementById('pAge').value=state.profile.age||'';
- document.getElementById('pFood').value=state.profile.food||'Both';
- document.getElementById('pReviewer').value=state.profile.reviewer||'';
- document.getElementById('pNotes').value=state.profile.notes||'';
+async function fillProfile(){
+ const currentUser=auth.currentUser;
+
+ if(!currentUser)return;
+
+ try{
+  const doc=await db.collection('users')
+    .doc(currentUser.uid).get();
+
+  if(!doc.exists)return;
+
+  const data=doc.data();
+  const profile=data.profile||{};
+
+  document.getElementById('pName').value=profile.name||'';
+  document.getElementById('pAge').value=profile.age||'';
+  document.getElementById('pFood').value=profile.food||'Both';
+  document.getElementById('pReviewer').value=profile.reviewer||'';
+  document.getElementById('pNotes').value=profile.notes||'';
+
+ }catch(error){
+  console.error('Profile load failed:',error);
+ }
 }
 
 async function saveProfile(){
+ const currentUser=auth.currentUser;
+
+ if(!currentUser){
+  document.getElementById('profileMsg').textContent=
+   'Please log in first.';
+  return;
+ }
+
  const profile={
   name:document.getElementById('pName').value.trim(),
   age:document.getElementById('pAge').value,
@@ -716,25 +741,14 @@ async function saveProfile(){
   notes:document.getElementById('pNotes').value.trim()
  };
 
- state.profile=profile;
- save();
-
- const currentUser=auth.currentUser;
-
- 
- if(!currentUser){
-  document.getElementById('profileMsg').textContent=
-   'Please log in first.';
-  return;
- }
-
  try{
-  await db.collection('users').doc(currentUser.uid).set({
-   profile:profile
-  },{merge:true});
+  await db.collection('users')
+   .doc(currentUser.uid)
+   .set({profile:profile},{merge:true});
 
   document.getElementById('profileMsg').textContent=
    'Profile saved successfully in Firebase.';
+
  }catch(error){
   document.getElementById('profileMsg').textContent=
    'Firebase save failed: '+error.message;
