@@ -2,13 +2,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#eaf6ed">
 <title>Love and Healthy</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <style>
 :root{--g:#367b55;--mint:#eaf6ed;--ink:#24372b;--line:#dce9df;--red:#a64a3e}
 *{box-sizing:border-box}
@@ -57,13 +59,21 @@ input:focus,textarea:focus,select:focus{outline:2px solid #b8dfc0}
 .alert{padding:12px;background:#fff7e5;border:1px solid #efdfba;border-radius:12px;font-size:12px;margin-top:12px;line-height:1.5}
 .food{padding:12px;background:#f8fcf8;border:1px solid var(--line);border-radius:12px;margin:8px 0}
 footer{text-align:center;padding:25px;color:#718078;font-size:12px}
-@media(max-width:650px){.hero{grid-template-columns:1fr;padding:25px}.art{font-size:70px}.grid,.three{grid-template-columns:1fr}.rowitem{align-items:flex-start}}
+@media(max-width:650px){
+ .hero{grid-template-columns:1fr;padding:25px}
+ .art{font-size:70px}
+ .grid,.three{grid-template-columns:1fr}
+ .rowitem{align-items:flex-start}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
- <div class="brand"><div class="logo">💚</div><div><b>Love and Healthy</b><small>A little care, a healthier life!</small></div></div>
+ <div class="brand">
+  <div class="logo">💚</div>
+  <div><b>Love and Healthy</b><small>A little care, a healthier life!</small></div>
+ </div>
  <button class="btn alt sm" id="headLogin" onclick="show('login')">Login</button>
 </header>
 
@@ -88,12 +98,11 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
  </div>
 </section>
 
-
 <section id="login" class="card hidden">
  <h2>Welcome 💚</h2>
  <p class="note">Create an account or login to continue.</p>
  <div class="field">
-  <label>Your name</label>
+  <label>Your name (needed for account creation)</label>
   <input id="username" placeholder="Enter your name">
  </div>
  <div class="field">
@@ -102,10 +111,10 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
  </div>
  <div class="field">
   <label>Password</label>
-  <input id="password" type="password" placeholder="Create a password">
+  <input id="password" type="password" placeholder="Enter password">
  </div>
  <div class="field">
-  <label>Your role</label>
+  <label>Your role (selected when creating account)</label>
   <select id="role">
    <option value="caregiver">Care partner</option>
    <option value="member">Plan member</option>
@@ -122,9 +131,14 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
 <section id="app" class="hidden">
 <div class="card">
  <div class="top">
-  <div><span class="pill" id="roleBadge">DASHBOARD</span><h2 id="hello">Hello!</h2><p class="note" id="date"></p></div>
+  <div>
+   <span class="pill" id="roleBadge">DASHBOARD</span>
+   <h2 id="hello">Hello!</h2>
+   <p class="note" id="date"></p>
+  </div>
   <button class="btn white sm" onclick="logout()">Log out</button>
  </div>
+
  <div class="grid three">
   <div class="stat"><strong id="doneStat">0</strong><span>Completed items</span></div>
   <div class="stat"><strong id="totalStat">0</strong><span>Today's items</span></div>
@@ -143,7 +157,8 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
  </div>
 
  <div id="v-today">
-  <h3>Today's routine 🌼</h3><div id="todayList"></div>
+  <h3>Today's routine 🌼</h3>
+  <div id="todayList"></div>
   <div class="alert">Only follow meal and medicine instructions approved by a qualified healthcare professional.</div>
  </div>
 
@@ -152,7 +167,13 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
   <div class="grid">
    <div class="field"><label>Profile name</label><input id="pName"></div>
    <div class="field"><label>Age (optional)</label><input id="pAge" type="number" min="1" max="120"></div>
-   <div class="field"><label>Food preference</label><select id="pFood"><option>Vegetarian</option><option>Non-vegetarian</option><option>Both</option><option>Other / as advised</option></select></div>
+   <div class="field">
+    <label>Food preference</label>
+    <select id="pFood">
+     <option>Vegetarian</option><option>Non-vegetarian</option>
+     <option>Both</option><option>Other / as advised</option>
+    </select>
+   </div>
    <div class="field"><label>Plan reviewed by</label><input id="pReviewer"></div>
   </div>
   <div class="field"><label>General care notes</label><textarea id="pNotes" rows="3"></textarea></div>
@@ -161,7 +182,8 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
  </div>
 
  <div id="v-foods" class="hidden">
-  <h3>Food guidance 🥗</h3><p class="note">Add foods only from the clinician-approved plan.</p>
+  <h3>Food guidance 🥗</h3>
+  <p class="note">Add foods only from the clinician-approved plan.</p>
   <div class="grid">
    <div>
     <h3 style="color:green">✓ Approved to eat</h3>
@@ -179,19 +201,33 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
  </div>
 
  <div id="v-plan" class="hidden">
-  <div class="top"><div><h3>Daily plan 🕒</h3><p class="note">Add, edit or remove schedule items.</p></div><button id="addButton" class="btn sm" onclick="openAdd()">+ Add item</button></div>
+  <div class="top">
+   <div><h3>Daily plan 🕒</h3><p class="note">Add, edit or remove schedule items.</p></div>
+   <button id="addButton" class="btn sm" onclick="openAdd()">+ Add item</button>
+  </div>
   <div id="planList"></div>
   <div id="addForm" class="card hidden">
    <h3 id="formHeading">Add new item</h3>
    <div class="grid">
     <div class="field"><label>Time</label><input id="newTime" type="time" value="09:00"></div>
-    <div class="field"><label>Category</label>
-     <select id="newType"><option>Meal</option><option>Medicine reminder (as prescribed)</option><option>Water check-in</option><option>Activity</option><option>Sleep routine</option><option>Other</option></select>
+    <div class="field">
+     <label>Category</label>
+     <select id="newType">
+      <option>Meal</option>
+      <option>Medicine reminder (as prescribed)</option>
+      <option>Water check-in</option>
+      <option>Activity</option>
+      <option>Sleep routine</option>
+      <option>Other</option>
+     </select>
     </div>
    </div>
    <div class="field"><label>Title</label><input id="newTitle" placeholder="e.g. Breakfast"></div>
    <div class="field"><label>Details</label><input id="newDetail" placeholder="Approved plan details"></div>
-   <div class="actions"><button class="btn sm" onclick="savePlan()">Save</button><button class="btn white sm" onclick="cancelEdit()">Cancel</button></div>
+   <div class="actions">
+    <button class="btn sm" onclick="savePlan()">Save</button>
+    <button class="btn white sm" onclick="cancelEdit()">Cancel</button>
+   </div>
   </div>
  </div>
 
@@ -199,43 +235,74 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
   <h3>Reminders & check-ins 🔔</h3>
   <p class="note">Reminders work while this page remains open.</p>
   <div class="grid">
-   <div class="stat"><strong id="waterNum">0</strong><span>Water check-ins</span><div class="actions"><button class="btn alt sm" onclick="water()">Log check-in</button></div></div>
-   <div class="stat"><strong id="sleepNum">Not done</strong><span>Sleep routine</span><div class="actions"><button class="btn alt sm" onclick="sleep()">Mark wind-down</button></div></div>
+   <div class="stat">
+    <strong id="waterNum">0</strong><span>Water check-ins</span>
+    <div class="actions"><button class="btn alt sm" onclick="water()">Log check-in</button></div>
+   </div>
+   <div class="stat">
+    <strong id="sleepNum">Not done</strong><span>Sleep routine</span>
+    <div class="actions"><button class="btn alt sm" onclick="sleep()">Mark wind-down</button></div>
+   </div>
   </div>
-  <div class="field"><label>Notifications</label><select id="notifyChoice" onchange="savePrefs()"><option value="on">On</option><option value="off">Off</option></select></div>
-  <div class="field"><label>Reminder lead time</label><select id="lead" onchange="savePrefs()"><option value="0">At scheduled time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option></select></div>
-  <div class="actions"><button class="btn sm" onclick="enableNotifications()">Allow notifications</button><button class="btn white sm" onclick="testNotification()">Test reminder</button></div>
+  <div class="field">
+   <label>Notifications</label>
+   <select id="notifyChoice" onchange="savePrefs()">
+    <option value="on">On</option><option value="off">Off</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>Reminder lead time</label>
+   <select id="lead" onchange="savePrefs()">
+    <option value="0">At scheduled time</option>
+    <option value="5">5 minutes before</option>
+    <option value="10">10 minutes before</option>
+   </select>
+  </div>
+  <div class="actions">
+   <button class="btn sm" onclick="enableNotifications()">Allow notifications</button>
+   <button class="btn white sm" onclick="testNotification()">Test reminder</button>
+  </div>
   <p class="note" id="notifMsg"></p>
  </div>
 
  <div id="v-partner" class="hidden">
-  <h3>Care partner dashboard 🤝</h3><div id="partnerStats" class="stat"></div>
-  <h3 style="margin-top:18px">Pending items</h3><div id="missedList"></div>
+  <h3>Care partner dashboard 🤝</h3>
+  <div id="partnerStats" class="stat"></div>
+  <h3 style="margin-top:18px">Pending items</h3>
+  <div id="missedList"></div>
   <div class="field"><label>Supportive note</label><textarea id="partnerNote" rows="3"></textarea></div>
-  <button class="btn sm" onclick="saveNote()">Save note</button><p class="note" id="noteMsg"></p>
-  <div class="field"><label>Member phone number (optional)</label><input id="phone" type="tel" placeholder="+91XXXXXXXXXX"></div>
+  <button class="btn sm" onclick="saveNote()">Save note</button>
+  <p class="note" id="noteMsg"></p>
+  <div class="field">
+   <label>Member phone number (optional)</label>
+   <input id="phone" type="tel" placeholder="+91XXXXXXXXXX">
+  </div>
   <button class="btn alt sm" onclick="requestCall()">Request a call</button>
   <p class="note">This opens the phone app only after a person taps. No automatic calls.</p>
  </div>
 </div>
 </section>
 </main>
+
 <footer>Love and Healthy • Care with kindness. Not a medical service.</footer>
 
 <script>
+/* FIREBASE SETUP */
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "healthy-45daa.firebaseapp.com",
-  projectId: "healthy-45daa",
-  storageBucket: "healthy-45daa.firebasestorage.app",
-  messagingSenderId: "865820478489",
-  appId: "1:865820478489:web:9561a0d390297ae3e8ee88"
+ apiKey: "YOUR_API_KEY",
+ authDomain: "healthy-45daa.firebaseapp.com",
+ projectId: "healthy-45daa",
+ storageBucket: "healthy-45daa.firebasestorage.app",
+ messagingSenderId: "865820478489",
+ appId: "1:865820478489:web:9561a0d390297ae3e8ee88"
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const auth = firebase.auth();
 const db = firebase.firestore();
+
+/* APP DATA */
+const STORE = 'love_healthy_complete_v2';
 
 function initial(){
  return {
@@ -249,7 +316,10 @@ function initial(){
    {id:5,time:'19:30',type:'Meal',title:'Dinner',detail:'Enter approved meal details.',done:false},
    {id:6,time:'21:30',type:'Sleep',title:'Wind-down',detail:'Follow the usual sleep routine.',done:false}
   ],
-  water:0,sleep:false,note:'',prefs:{notify:'on',lead:0}
+  water:0,
+  sleep:false,
+  note:'',
+  prefs:{notify:'on',lead:0}
  };
 }
 
@@ -258,165 +328,72 @@ function read(){
   const saved=JSON.parse(localStorage.getItem(STORE));
   if(!saved)return initial();
   const base=initial();
-  return {...base,...saved,
+  return {
+   ...base,
+   ...saved,
    profile:{...base.profile,...(saved.profile||{})},
    foods:{eat:[],avoid:[],...(saved.foods||{})},
    plan:Array.isArray(saved.plan)?saved.plan:base.plan,
    prefs:{...base.prefs,...(saved.prefs||{})}
   };
- }catch(e){return initial()}
+ }catch(error){
+  return initial();
+ }
 }
 
-let state=read(),role='caregiver',user='there',editingId=null,timer=null,sent={};
+let state=read();
+let role='caregiver';
+let user='there';
+let editingId=null;
+let timer=null;
+let sent={};
 
 function save(){
- try{localStorage.setItem(STORE,JSON.stringify(state))}
- catch(e){alert('Could not save data in this browser.')}
+ try{
+  localStorage.setItem(STORE,JSON.stringify(state));
+ }catch(error){
+  alert('Could not save data in this browser.');
+ }
+}
+
+function safe(value){
+ return String(value??'').replace(/[&<>"']/g,function(ch){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+ });
 }
 
 function show(id){
- ['welcome','login','app'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ ['welcome','login','app'].forEach(function(x){
+  document.getElementById(x).classList.toggle('hidden',x!==id);
+ });
  document.getElementById('headLogin').classList.toggle('hidden',id==='app');
 }
- async function registerAccount(){
 
- const name=document.getElementById('username').value.trim();
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
- const selectedRole=document.getElementById('role').value;
- const msg=document.getElementById('authMessage');
+function setMessage(message){
+ document.getElementById('authMessage').textContent=message;
+}
 
- if(!name||!email||!password){
-  msg.textContent='Please fill all fields.';
-  return;
- }
-
- if(password.length<6){
-  msg.textContent='Password must be at least 6 characters.';
-  return;
- }
-
- try{
-  msg.textContent='Creating account...';
-
-  const result=await auth.createUserWithEmailAndPassword(email,password);
-
-  await result.user.updateProfile({
-   displayName:name
-  });
-
-  await db.collection('users').doc(result.user.uid).set({
-   name:name,
-   email:email,
-   role:selectedRole,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  document.getElementById('username').value=name;
-  document.getElementById('role').value=selectedRole;
-
-  login();
-
- }catch(error){
-  msg.textContent=error.message;
- }
- }
+/* ACCOUNT REGISTRATION */
 async function registerAccount(){
  const name=document.getElementById('username').value.trim();
  const email=document.getElementById('email').value.trim();
  const password=document.getElementById('password').value;
  const selectedRole=document.getElementById('role').value;
- const msg=document.getElementById('authMessage');
 
  if(!name||!email||!password){
-  msg.textContent='Please fill all fields.';
+  setMessage('Please fill in your name, email and password.');
   return;
  }
-
  if(password.length<6){
-  msg.textContent='Password must be at least 6 characters.';
+  setMessage('Password must be at least 6 characters.');
   return;
  }
 
  try{
-  msg.textContent='Creating account...';
-
+  setMessage('Creating account...');
   const result=await auth.createUserWithEmailAndPassword(email,password);
 
-  await result.user.updateProfile({
-   displayName:name
-  });
-
-  await db.collection('users').doc(result.user.uid).set({
-   name:name,
-   email:email,
-   role:selectedRole,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  login();
-
- }catch(error){
-  msg.textContent=error.message;
- }
-}
-
-async function loginAccount(){
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
- const msg=document.getElementById('authMessage');
-
- if(!email||!password){
-  msg.textContent='Enter email and password.';
-  return;
- }
-
- try{
-  msg.textContent='Logging in...';
-
-  const result=await auth.signInWithEmailAndPassword(email,password);
-
-  const doc=await db.collection('users').doc(result.user.uid).get();
-
-  if(!doc.exists){
-   msg.textContent='Account profile not found.';
-let state=read(),role='caregiver',user='there',editingId=null,timer=null,sent={};
-
-function save(){
- try{localStorage.setItem(STORE,JSON.stringify(state))}
- catch(e){alert('Could not save data in this browser.')}
-}
-
-function show(id){
- ['welcome','login','app'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
- document.getElementById('headLogin').classList.toggle('hidden',id==='app');
-}
- async function registerAccount(){
-
- const name=document.getElementById('username').value.trim();
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
- const selectedRole=document.getElementById('role').value;
- const msg=document.getElementById('authMessage');
-
- if(!name||!email||!password){
-  msg.textContent='Please fill all fields.';
-  return;
- }
-
- if(password.length<6){
-  msg.textContent='Password must be at least 6 characters.';
-  return;
- }
-
- try{
-  msg.textContent='Creating account...';
-
-  const result=await auth.createUserWithEmailAndPassword(email,password);
-
-  await result.user.updateProfile({
-   displayName:name
-  });
+  await result.user.updateProfile({displayName:name});
 
   await db.collection('users').doc(result.user.uid).set({
    name:name,
@@ -426,157 +403,202 @@ function show(id){
   });
 
   document.getElementById('username').value=name;
-  document.getElementById('role').value=selectedRole;
-
-  login();
-
- }catch(error){
-  msg.textContent=error.message;
- }
- }
-async function registerAccount(){
- const name=document.getElementById('username').value.trim();
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
- const selectedRole=document.getElementById('role').value;
- const msg=document.getElementById('authMessage');
-
- if(!name||!email||!password){
-  msg.textContent='Please fill all fields.';
-  return;
- }
-
- if(password.length<6){
-  msg.textContent='Password must be at least 6 characters.';
-  return;
- }
-
- try{
-  msg.textContent='Creating account...';
-
-  const result=await auth.createUserWithEmailAndPassword(email,password);
-
-  await result.user.updateProfile({
-   displayName:name
-  });
-
-  await db.collection('users').doc(result.user.uid).set({
-   name:name,
-   email:email,
-   role:selectedRole,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  document.getElementById('username').value=name;
-document.getElementById('role').value=selectedRole;
-
-login();
+  role=selectedRole;
+  user=name;
+  state.profile.name=name;
+  save();
+  openDashboard();
 
  }catch(error){
-  msg.textContent=error.message;
+  setMessage(error.message);
  }
 }
 
+/* ACCOUNT LOGIN */
 async function loginAccount(){
  const email=document.getElementById('email').value.trim();
  const password=document.getElementById('password').value;
- const msg=document.getElementById('authMessage');
 
  if(!email||!password){
-  msg.textContent='Enter email and password.';
+  setMessage('Enter your email and password.');
   return;
  }
 
  try{
-  msg.textContent='Logging in...';
-
+  setMessage('Logging in...');
   const result=await auth.signInWithEmailAndPassword(email,password);
-
   const doc=await db.collection('users').doc(result.user.uid).get();
 
   if(!doc.exists){
-   msg.textContent='Account profile not found.';
+   setMessage('Account profile not found.');
+   await auth.signOut();
    return;
   }
 
   const data=doc.data();
+  role=data.role||'caregiver';
+  user=data.name||result.user.displayName||'there';
 
-  document.getElementById('username').value=data.name;
-  document.getElementById('role').value=data.role;
+  document.getElementById('username').value=user;
+  document.getElementById('role').value=role;
 
-  login();
+  if(!state.profile.name){
+   state.profile.name=user;
+   save();
+  }
+
+  openDashboard();
 
  }catch(error){
-  msg.textContent=error.message;
+  setMessage(error.message);
  }
 }
 
-function logout(){
- if(timer)clearInterval(timer);
- timer=null;show('welcome');
+function openDashboard(){
+ document.getElementById('hello').textContent='Hello, '+user+'!';
+ document.getElementById('roleBadge').textContent=
+  role==='caregiver'?'CARE PARTNER':'PLAN MEMBER';
+
+ show('app');
+ fillProfile();
+ fillPrefs();
+ tab('today',document.querySelector('.tab'));
+ render();
+ startChecks();
 }
 
-function tab(t,b){
- ['today','profile','foods','plan','reminders','partner'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==t));
- document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+async function logout(){
+ if(timer)clearInterval(timer);
+ timer=null;
+ try{
+  await auth.signOut();
+ }catch(error){
+  console.error(error);
+ }
+ show('welcome');
+}
+
+/* TABS */
+function tab(name,button){
+ ['today','profile','foods','plan','reminders','partner'].forEach(function(x){
+  document.getElementById('v-'+x).classList.toggle('hidden',x!==name);
+ });
+
+ document.querySelectorAll('.tab').forEach(function(b){
+  b.classList.remove('active');
+ });
+ if(button)button.classList.add('active');
+
+ if(name==='profile')fillProfile();
+ if(name==='reminders')fillPrefs();
+ if(name==='partner'){
+  document.getElementById('partnerNote').value=state.note||'';
+ }
  render();
 }
 
-function safe(s){
- return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* TIME HELPERS */
+function timefmt(value){
+ if(!value)return '';
+ const parts=value.split(':');
+ let hour=Number(parts[0]);
+ const minute=parts[1]||'00';
+ const suffix=hour>=12?'PM':'AM';
+ hour=hour%12||12;
+ return hour+':'+minute+' '+suffix;
 }
 
-function timefmt(t){
- let [h,m]=t.split(':').map(Number),d=new Date();
- d.setHours(h,m);
- return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function past(item){
+ if(item.done)return false;
+ const now=new Date();
+ const parts=item.time.split(':');
+ const itemTime=new Date();
+ itemTime.setHours(Number(parts[0]),Number(parts[1]),0,0);
+ return now>itemTime;
 }
 
-function past(x){
- let [h,m]=x.time.split(':').map(Number),d=new Date();
- d.setHours(h,m,0,0);
- return d<new Date()&&!x.done;
-}
-
+/* DASHBOARD RENDER */
 function render(){
- let done=state.plan.filter(x=>x.done).length,total=state.plan.length,miss=state.plan.filter(past).length;
- let pct=total?Math.round(done/total*100):0;
+ const plan=[...state.plan].sort((a,b)=>a.time.localeCompare(b.time));
+ const total=plan.length;
+ const done=plan.filter(x=>x.done).length;
+ const miss=plan.filter(past).length;
+ const pct=total?Math.round(done/total*100):0;
+
  document.getElementById('doneStat').textContent=done;
  document.getElementById('totalStat').textContent=total;
  document.getElementById('missStat').textContent=miss;
  document.getElementById('bar').style.width=pct+'%';
  document.getElementById('pct').textContent=pct+'% completed';
+ document.getElementById('date').textContent=new Date().toLocaleDateString();
 
- let sorted=state.plan.slice().sort((a,b)=>a.time.localeCompare(b.time));
- document.getElementById('todayList').innerHTML=sorted.length?sorted.map(x=>`
- <div class="rowitem"><div><b>${safe(timefmt(x.time))} · ${safe(x.title)}</b>
- <div class="meta">${safe(x.type)} · ${safe(x.detail)}</div>${past(x)?'<span class="pill">Past due</span>':''}</div>
- <label style="display:flex;align-items:center;gap:7px"><input type="checkbox" ${x.done?'checked':''} onchange="toggle(${x.id})"><span class="note">${x.done?'Done':'Mark done'}</span></label></div>`).join(''):'<p class="note">No items added.</p>';
+ document.getElementById('todayList').innerHTML=plan.length?
+  plan.map(item=>`
+   <div class="rowitem">
+    <div>
+     <b>${safe(item.title)}</b>
+     <div class="meta">${safe(timefmt(item.time))} • ${safe(item.type)}</div>
+     <div class="meta">${safe(item.detail)}</div>
+    </div>
+    <label>
+     <input type="checkbox" ${item.done?'checked':''}
+      onchange="toggle(${Number(item.id)})">
+     Done
+    </label>
+   </div>
+  `).join(''):'<p class="note">No plan items yet.</p>';
 
- document.getElementById('planList').innerHTML=sorted.map(x=>`
- <div class="rowitem"><div><b>${safe(timefmt(x.time))} · ${safe(x.title)}</b>
- <div class="meta">${safe(x.type)} · ${safe(x.detail)}</div><div class="meta">${x.done?'✓ Completed':'Pending'}</div></div>
- ${role==='caregiver'?`<div class="actions"><button class="btn alt sm" onclick="editPlan(${x.id})">Edit</button><button class="btn danger sm" onclick="removePlan(${x.id})">Delete</button></div>`:''}</div>`).join('')||'<p class="note">No plan items yet.</p>';
+ document.getElementById('planList').innerHTML=plan.length?
+  plan.map(item=>`
+   <div class="food">
+    <div class="top">
+     <div>
+      <b>${safe(item.title)}</b>
+      <div class="meta">${safe(timefmt(item.time))} • ${safe(item.type)}</div>
+      <div class="meta">${safe(item.detail)}</div>
+      <div class="meta">${item.done?'Completed':'Not completed'}</div>
+     </div>
+     <div class="actions">
+      ${role==='caregiver'?`
+       <button class="btn alt sm" onclick="editPlan(${Number(item.id)})">Edit</button>
+       <button class="btn danger sm" onclick="removePlan(${Number(item.id)})">Delete</button>
+      `:''}
+     </div>
+    </div>
+   </div>
+  `).join(''):'<p class="note">No plan items.</p>';
+
+ document.getElementById('addButton').classList.toggle('hidden',role!=='caregiver');
 
  document.getElementById('eatList').innerHTML=foodHtml('eat');
  document.getElementById('avoidList').innerHTML=foodHtml('avoid');
+
  document.getElementById('waterNum').textContent=state.water;
- document.getElementById('sleepNum').textContent=state.sleep?'Done ✓':'Not done';
+ document.getElementById('sleepNum').textContent=state.sleep?'Done':'Not done';
 
- document.getElementById('partnerStats').innerHTML=`<b>${done} / ${total} completed</b><div class="progress"><span style="width:${pct}%"></span></div><span class="note">${miss} past-due items • ${state.water} check-ins</span>`;
+ document.getElementById('partnerStats').innerHTML=
+  `<b>${done} of ${total} items completed</b><p class="note">${miss} past-due items.</p>`;
 
- let pending=state.plan.filter(x=>!x.done);
- document.getElementById('missedList').innerHTML=pending.map(x=>`
- <div class="rowitem"><div><b>${safe(timefmt(x.time))} · ${safe(x.title)}</b><div class="meta">${past(x)?'Past due':'Pending'}</div></div><span class="pill">${past(x)?'Check in':'Pending'}</span></div>`).join('')||'<p class="note">Everything is marked complete! 🌿</p>';
+ document.getElementById('missedList').innerHTML=
+  plan.filter(past).map(item=>`
+   <div class="rowitem">
+    <div><b>${safe(item.title)}</b><div class="meta">${safe(timefmt(item.time))}</div></div>
+    <span class="pill">Pending</span>
+   </div>
+  `).join('')||'<p class="note">No past-due items.</p>';
+
  save();
 }
 
 function toggle(id){
- let x=state.plan.find(x=>x.id===id);
- if(x)x.done=!x.done;
+ const item=state.plan.find(x=>x.id===id);
+ if(!item)return;
+ item.done=!item.done;
+ save();
  render();
 }
 
+/* DAILY PLAN */
 function openAdd(){
  if(role!=='caregiver')return;
  editingId=null;
@@ -586,123 +608,102 @@ function openAdd(){
  document.getElementById('newTitle').value='';
  document.getElementById('newDetail').value='';
  document.getElementById('addForm').classList.remove('hidden');
- document.getElementById('addForm').scrollIntoView({behavior:'smooth'});
 }
 
 function editPlan(id){
  if(role!=='caregiver')return;
- let item=state.plan.find(x=>x.id===id);
+ const item=state.plan.find(x=>x.id===id);
  if(!item)return;
  editingId=id;
- document.getElementById('formHeading').textContent='Edit plan item ✏️';
+ document.getElementById('formHeading').textContent='Edit item';
  document.getElementById('newTime').value=item.time;
  document.getElementById('newType').value=item.type;
  document.getElementById('newTitle').value=item.title;
  document.getElementById('newDetail').value=item.detail;
  document.getElementById('addForm').classList.remove('hidden');
- document.getElementById('addForm').scrollIntoView({behavior:'smooth'});
 }
 
 function savePlan(){
  if(role!=='caregiver')return;
- let time=document.getElementById('newTime').value;
- let title=document.getElementById('newTitle').value.trim();
- let type=document.getElementById('newType').value;
- let detail=document.getElementById('newDetail').value.trim();
- if(!time||!title){alert('Please enter time and title.');return}
- let wasEditing=editingId!==null;
- if(wasEditing){
-  let item=state.plan.find(x=>x.id===editingId);
-  if(item){item.time=time;item.type=type;item.title=title;item.detail=detail||'Follow the agreed plan.'}
+ const time=document.getElementById('newTime').value;
+ const type=document.getElementById('newType').value;
+ const title=document.getElementById('newTitle').value.trim();
+ const detail=document.getElementById('newDetail').value.trim();
+ if(!time||!title){alert('Please enter the time and title.');return;}
+ if(editingId!==null){
+  const item=state.plan.find(x=>x.id===editingId);
+  if(item){item.time=time;item.type=type;item.title=title;item.detail=detail;}
  }else{
-  state.plan.push({id:Date.now(),time,type,title,detail:detail||'Follow the agreed plan.',done:false});
+  state.plan.push({id:Date.now(),time,type,title,detail,done:false});
  }
- cancelEdit();render();
- alert(wasEditing?'Plan updated!':'Plan item saved!');
+ cancelEdit();save();render();
 }
 
 function cancelEdit(){
  editingId=null;
  document.getElementById('addForm').classList.add('hidden');
- document.getElementById('newTitle').value='';
- document.getElementById('newDetail').value='';
 }
 
 function removePlan(id){
  if(role!=='caregiver')return;
  if(!confirm('Delete this plan item?'))return;
  state.plan=state.plan.filter(x=>x.id!==id);
- render();
+ save();render();
 }
 
+/* FOOD GUIDANCE */
 function foodHtml(type){
- return state.foods[type].map((food,i)=>`
- <div class="food"><div class="top"><b>${safe(food)}</b>
- <div class="actions">
- <button class="btn alt sm" onclick="editFood('${type}',${i})">Edit</button>
- <button class="btn danger sm" onclick="deleteFood('${type}',${i})">Delete</button>
- </div></div></div>`).join('')||'<p class="note">No foods added yet.</p>';
+ return state.foods[type].map((food,index)=>`
+  <div class="food">
+   <div class="top">
+    <b>${safe(food)}</b>
+    ${role==='caregiver'?`
+     <div class="actions">
+      <button class="btn alt sm" onclick="editFood('${type}',${index})">Edit</button>
+      <button class="btn danger sm" onclick="deleteFood('${type}',${index})">Delete</button>
+     </div>
+    `:''}
+   </div>
+  </div>
+ `).join('');
 }
-
 
 function addFood(type){
  if(role!=='caregiver')return;
-
- let input=document.getElementById(type+'Input');
- let value=input.value.trim();
-
- if(!value){
-  alert('Please enter a food name.');
-  return;
- }
-
+ const input=document.getElementById(type+'Input');
+ const value=input.value.trim();
+ if(!value){alert('Please enter a food name.');return;}
  state.foods[type].push(value);
- input.value='';
- save();
- render();
- alert('Food added successfully!');
+ input.value='';save();render();
 }
 
 function editFood(type,index){
  if(role!=='caregiver')return;
-
- let old=state.foods[type][index];
- let updated=prompt('Edit food name:',old);
-
+ const old=state.foods[type][index];
+ const updated=prompt('Edit food name:',old);
  if(updated===null)return;
- updated=updated.trim();
-
- if(!updated){
-  alert('Food name cannot be empty.');
-  return;
- }
-
- state.foods[type][index]=updated;
- save();
- render();
+ if(!updated.trim()){alert('Food name cannot be empty.');return;}
+ state.foods[type][index]=updated.trim();
+ save();render();
 }
 
 function deleteFood(type,index){
  if(role!=='caregiver')return;
  if(!confirm('Delete this food?'))return;
-
  state.foods[type].splice(index,1);
- save();
- render();
+ save();render();
 }
 
+/* PROFILE */
 function fillProfile(){
- let p=state.profile;
- document.getElementById('pName').value=p.name||'';
- document.getElementById('pAge').value=p.age||'';
- document.getElementById('pFood').value=p.food||'Both';
- document.getElementById('pReviewer').value=p.reviewer||'';
- document.getElementById('pNotes').value=p.notes||'';
+ document.getElementById('pName').value=state.profile.name||'';
+ document.getElementById('pAge').value=state.profile.age||'';
+ document.getElementById('pFood').value=state.profile.food||'Both';
+ document.getElementById('pReviewer').value=state.profile.reviewer||'';
+ document.getElementById('pNotes').value=state.profile.notes||'';
 }
 
 function saveProfile(){
- if(role!=='caregiver')return;
-
  state.profile={
   name:document.getElementById('pName').value.trim(),
   age:document.getElementById('pAge').value,
@@ -710,33 +711,33 @@ function saveProfile(){
   reviewer:document.getElementById('pReviewer').value.trim(),
   notes:document.getElementById('pNotes').value.trim()
  };
-
  save();
- document.getElementById('profileMsg').textContent='Profile saved!';
+ document.getElementById('profileMsg').textContent='Profile saved in this browser.';
 }
 
-function water(){
- state.water++;
- render();
-}
+/* WATER AND SLEEP */
+function water(){state.water++;save();render();}
+function sleep(){state.sleep=true;save();render();}
 
-function sleep(){
- state.sleep=true;
- render();
-}
-
+/* SUPPORTIVE NOTE */
 function saveNote(){
- if(role!=='caregiver')return;
  state.note=document.getElementById('partnerNote').value.trim();
  save();
- document.getElementById('noteMsg').textContent='Note saved!';
+ document.getElementById('noteMsg').textContent='Note saved in this browser.';
 }
 
+/* CALL REQUEST */
 function requestCall(){
- let phone=document.getElementById('phone').value.trim();
- if(!phone)return alert('Enter a phone number first.');
- if(!confirm('Open the phone app to call this number?'))return;
- location.href='tel:'+phone;
+ const phone=document.getElementById('phone').value.trim();
+ if(!phone){alert('Enter a phone number first.');return;}
+ if(!confirm('Open your phone app to call this number?'))return;
+ window.location.href='tel:'+phone.replace(/[^\d+]/g,'');
+}
+
+/* NOTIFICATION SETTINGS */
+function fillPrefs(){
+ document.getElementById('notifyChoice').value=state.prefs.notify||'on';
+ document.getElementById('lead').value=String(state.prefs.lead||0);
 }
 
 function savePrefs(){
@@ -747,58 +748,47 @@ function savePrefs(){
 
 async function enableNotifications(){
  if(!('Notification' in window)){
-  alert('Notifications are not supported.');
+  document.getElementById('notifMsg').textContent='Notifications are not supported in this browser.';
   return;
  }
-
- let permission=await Notification.requestPermission();
-
+ const permission=await Notification.requestPermission();
  document.getElementById('notifMsg').textContent=
-  permission==='granted'?'Notifications enabled!':'Permission not granted.';
+  permission==='granted'?'Notifications allowed.':'Notification permission not granted.';
 }
 
 function testNotification(){
  if(!('Notification' in window)||Notification.permission!=='granted'){
-  alert('Please allow notifications first.');
-  return;
+  alert('Please allow notifications first.');return;
  }
-
- new Notification('Love and Healthy',{
-  body:'This is a test reminder. 💚'
- });
+ new Notification('Love and Healthy',{body:'This is a test reminder. 💚'});
 }
 
 function startChecks(){
  if(timer)clearInterval(timer);
-
- timer=setInterval(()=>{
-  if(state.prefs.notify!=='on')return;
-  if(!('Notification' in window)||Notification.permission!=='granted')return;
-
-  let now=new Date();
-
-  state.plan.forEach(item=>{
-   if(item.done)return;
-
-   let [h,m]=item.time.split(':').map(Number);
-   let target=new Date();
-   target.setHours(h,m,0,0);
-   target.setMinutes(target.getMinutes()-Number(state.prefs.lead||0));
-
-   let key=new Date().toDateString()+'-'+item.id;
-
-   if(now>=target&&!sent[key]){
-    new Notification('Love and Healthy 💚',{
-     body:'Reminder: '+item.title
-    });
-    sent[key]=true;
-   }
-  });
-
-  render();
- },30000);
+ timer=setInterval(checkReminders,30000);
+ checkReminders();
 }
 
+function checkReminders(){
+ if(state.prefs.notify!=='on')return;
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const now=new Date();
+ state.plan.forEach(item=>{
+  if(item.done)return;
+  const parts=item.time.split(':');
+  const scheduled=new Date();
+  scheduled.setHours(Number(parts[0]),Number(parts[1]),0,0);
+  scheduled.setMinutes(scheduled.getMinutes()-Number(state.prefs.lead||0));
+  const key=now.toDateString()+'-'+item.id;
+  if(now.getHours()===scheduled.getHours()&&
+     now.getMinutes()===scheduled.getMinutes()&&!sent[key]){
+   sent[key]=true;
+   new Notification('Love and Healthy',{body:'Reminder: '+item.title});
+  }
+ });
+}
+
+/* INITIAL PAGE */
 show('welcome');
 </script>
 </body>
