@@ -724,7 +724,9 @@ async function saveProfile(){
  save();
 
  const currentUser=auth.currentUser;
-console.log('Firebase user:', currentUser);
+
+document.getElementById('profileMsg').textContent =
+ currentUser ? 'Firebase user found.' : 'Firebase user is NULL.';
  if(!currentUser){
   document.getElementById('profileMsg').textContent=
    'Please log in first.';
