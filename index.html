@@ -154,6 +154,7 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
   <button class="tab" onclick="tab('plan',this)">Daily plan</button>
   <button class="tab" onclick="tab('reminders',this)">Reminders</button>
   <button class="tab" onclick="tab('partner',this)">Partner view</button>
+  <button class="tab" onclick="tab('connect',this)">Connect Partner</button>
  </div>
 
  <div id="v-today">
@@ -279,6 +280,13 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
   </div>
   <button class="btn alt sm" onclick="requestCall()">Request a call</button>
   <p class="note">This opens the phone app only after a person taps. No automatic calls.</p>
+ </div>
+ <div id="v-connect" class="hidden">
+  <h3>Connect Partner 🤝</h3>
+  <p>Connect your Care Partner and Plan Member accounts.</p>
+  <p id="connectStatus" class="note">
+    No account connected yet.
+  </p>
  </div>
 </div>
 </section>
@@ -483,7 +491,7 @@ async function logout(){
 
 /* TABS */
 function tab(name,button){
- ['today','profile','foods','plan','reminders','partner'].forEach(function(x){
+ ['today','profile','foods','plan','reminders','partner','connect'].forEach(function(x){
   document.getElementById('v-'+x).classList.toggle('hidden',x!==name);
  });
 
