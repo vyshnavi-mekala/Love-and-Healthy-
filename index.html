@@ -407,25 +407,26 @@ function addFood(type){
  }
 
  state.foods[type].push(value);
-
  input.value='';
  save();
  render();
-
  alert('Food added successfully!');
 }
- 
 
 function editFood(type,index){
  if(role!=='caregiver')return;
+
  let old=state.foods[type][index];
  let updated=prompt('Edit food name:',old);
+
  if(updated===null)return;
  updated=updated.trim();
+
  if(!updated){
   alert('Food name cannot be empty.');
   return;
  }
+
  state.foods[type][index]=updated;
  save();
  render();
@@ -434,6 +435,7 @@ function editFood(type,index){
 function deleteFood(type,index){
  if(role!=='caregiver')return;
  if(!confirm('Delete this food?'))return;
+
  state.foods[type].splice(index,1);
  save();
  render();
@@ -450,6 +452,7 @@ function fillProfile(){
 
 function saveProfile(){
  if(role!=='caregiver')return;
+
  state.profile={
   name:document.getElementById('pName').value.trim(),
   age:document.getElementById('pAge').value,
@@ -457,19 +460,18 @@ function saveProfile(){
   reviewer:document.getElementById('pReviewer').value.trim(),
   notes:document.getElementById('pNotes').value.trim()
  };
+
  save();
- document.getElementById('profileMsg').textContent='Profile saved successfully.';
+ document.getElementById('profileMsg').textContent='Profile saved!';
 }
 
 function water(){
  state.water++;
- save();
  render();
 }
 
 function sleep(){
  state.sleep=true;
- save();
  render();
 }
 
@@ -477,16 +479,13 @@ function saveNote(){
  if(role!=='caregiver')return;
  state.note=document.getElementById('partnerNote').value.trim();
  save();
- document.getElementById('noteMsg').textContent='Supportive note saved.';
+ document.getElementById('noteMsg').textContent='Note saved!';
 }
 
 function requestCall(){
  let phone=document.getElementById('phone').value.trim();
- if(!phone){
-  alert('Please enter a phone number first.');
-  return;
- }
- if(!confirm('Open your phone app to call this number?'))return;
+ if(!phone)return alert('Enter a phone number first.');
+ if(!confirm('Open the phone app to call this number?'))return;
  location.href='tel:'+phone;
 }
 
@@ -498,50 +497,54 @@ function savePrefs(){
 
 async function enableNotifications(){
  if(!('Notification' in window)){
-  document.getElementById('notifMsg').textContent='Notifications are not supported in this browser.';
-  return;
- }
- let result=await Notification.requestPermission();
- document.getElementById('notifMsg').textContent=
-  result==='granted'?'Notifications enabled.':'Notification permission was not granted.';
-}
-
-function testNotification(){
- if(!('Notification' in window)){
   alert('Notifications are not supported.');
   return;
  }
- if(Notification.permission==='granted'){
-  new Notification('Love and Healthy 💚',{
-   body:'This is a test reminder.'
-  });
- }else{
+
+ let permission=await Notification.requestPermission();
+
+ document.getElementById('notifMsg').textContent=
+  permission==='granted'?'Notifications enabled!':'Permission not granted.';
+}
+
+function testNotification(){
+ if(!('Notification' in window)||Notification.permission!=='granted'){
   alert('Please allow notifications first.');
+  return;
  }
+
+ new Notification('Love and Healthy',{
+  body:'This is a test reminder. 💚'
+ });
 }
 
 function startChecks(){
  if(timer)clearInterval(timer);
- sent={};
+
  timer=setInterval(()=>{
-  if(role==='caregiver'&&state.prefs.notify==='on'&&
-     'Notification' in window&&Notification.permission==='granted'){
-   let now=new Date();
-   state.plan.forEach(x=>{
-    if(x.done)return;
-    let [h,m]=x.time.split(':').map(Number);
-    let target=new Date();
-    target.setHours(h,m,0,0);
-    target.setMinutes(target.getMinutes()-Number(state.prefs.lead||0));
-    let key=new Date().toDateString()+'-'+x.id;
-    if(now>=target&&!sent[key]){
-     new Notification('Love and Healthy 💚',{
-      body:'Reminder: '+x.title
-     });
-     sent[key]=true;
-    }
-   });
-  }
+  if(state.prefs.notify!=='on')return;
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+
+  let now=new Date();
+
+  state.plan.forEach(item=>{
+   if(item.done)return;
+
+   let [h,m]=item.time.split(':').map(Number);
+   let target=new Date();
+   target.setHours(h,m,0,0);
+   target.setMinutes(target.getMinutes()-Number(state.prefs.lead||0));
+
+   let key=new Date().toDateString()+'-'+item.id;
+
+   if(now>=target&&!sent[key]){
+    new Notification('Love and Healthy 💚',{
+     body:'Reminder: '+item.title
+    });
+    sent[key]=true;
+   }
+  });
+
   render();
  },30000);
 }
