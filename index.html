@@ -88,18 +88,35 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
  </div>
 </section>
 
+
 <section id="login" class="card hidden">
  <h2>Welcome 💚</h2>
- <p class="note">Choose your role to enter the demo website.</p>
- <div class="field"><label>Your name</label><input id="username" placeholder="Enter your name"></div>
- <div class="field"><label>Your role</label>
-  <select id="role"><option value="caregiver">Care partner</option><option value="member">Plan member</option></select>
+ <p class="note">Create an account or login to continue.</p>
+ <div class="field">
+  <label>Your name</label>
+  <input id="username" placeholder="Enter your name">
+ </div>
+ <div class="field">
+  <label>Email address</label>
+  <input id="email" type="email" placeholder="Enter your email">
+ </div>
+ <div class="field">
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Create a password">
+ </div>
+ <div class="field">
+  <label>Your role</label>
+  <select id="role">
+   <option value="caregiver">Care partner</option>
+   <option value="member">Plan member</option>
+  </select>
  </div>
  <div class="actions">
-  <button class="btn" onclick="login()">Continue</button>
+  <button class="btn" onclick="registerAccount()">Create Account</button>
+  <button class="btn" onclick="loginAccount()">Login</button>
   <button class="btn white" onclick="show('welcome')">Back</button>
  </div>
- <p class="note">Demo login only. This is not secure account authentication.</p>
+ <p id="authMessage" class="note"></p>
 </section>
 
 <section id="app" class="hidden">
