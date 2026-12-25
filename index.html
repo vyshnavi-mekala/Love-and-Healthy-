@@ -223,7 +223,19 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
 <footer>Love and Healthy • Care with kindness. Not a medical service.</footer>
 
 <script>
-const STORE='love_healthy_complete_v2';
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "healthy-45daa.firebaseapp.com",
+  projectId: "healthy-45daa",
+  storageBucket: "healthy-45daa.firebasestorage.app",
+  messagingSenderId: "865820478489",
+  appId: "1:865820478489:web:9561a0d390297ae3e8ee88"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
 
 function initial(){
  return {
@@ -266,19 +278,237 @@ function show(id){
  ['welcome','login','app'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
  document.getElementById('headLogin').classList.toggle('hidden',id==='app');
 }
+ async function registerAccount(){
 
-function login(){
- user=document.getElementById('username').value.trim()||'there';
- role=document.getElementById('role').value;
- document.getElementById('hello').textContent='Hello, '+user+' 💚';
- document.getElementById('roleBadge').textContent=role==='caregiver'?'CARE PARTNER':'PLAN MEMBER';
- document.getElementById('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
- document.getElementById('addButton').classList.toggle('hidden',role!=='caregiver');
- document.getElementById('partnerNote').value=state.note;
- document.getElementById('notifyChoice').value=state.prefs.notify;
- document.getElementById('lead').value=String(state.prefs.lead);
- fillProfile();
- show('app');render();startChecks();
+ const name=document.getElementById('username').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const selectedRole=document.getElementById('role').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!name||!email||!password){
+  msg.textContent='Please fill all fields.';
+  return;
+ }
+
+ if(password.length<6){
+  msg.textContent='Password must be at least 6 characters.';
+  return;
+ }
+
+ try{
+  msg.textContent='Creating account...';
+
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+
+  await result.user.updateProfile({
+   displayName:name
+  });
+
+  await db.collection('users').doc(result.user.uid).set({
+   name:name,
+   email:email,
+   role:selectedRole,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  document.getElementById('username').value=name;
+  document.getElementById('role').value=selectedRole;
+
+  login();
+
+ }catch(error){
+  msg.textContent=error.message;
+ }
+ }
+async function registerAccount(){
+ const name=document.getElementById('username').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const selectedRole=document.getElementById('role').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!name||!email||!password){
+  msg.textContent='Please fill all fields.';
+  return;
+ }
+
+ if(password.length<6){
+  msg.textContent='Password must be at least 6 characters.';
+  return;
+ }
+
+ try{
+  msg.textContent='Creating account...';
+
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+
+  await result.user.updateProfile({
+   displayName:name
+  });
+
+  await db.collection('users').doc(result.user.uid).set({
+   name:name,
+   email:email,
+   role:selectedRole,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  login();
+
+ }catch(error){
+  msg.textContent=error.message;
+ }
+}
+
+async function loginAccount(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!email||!password){
+  msg.textContent='Enter email and password.';
+  return;
+ }
+
+ try{
+  msg.textContent='Logging in...';
+
+  const result=await auth.signInWithEmailAndPassword(email,password);
+
+  const doc=await db.collection('users').doc(result.user.uid).get();
+
+  if(!doc.exists){
+   msg.textContent='Account profile not found.';
+let state=read(),role='caregiver',user='there',editingId=null,timer=null,sent={};
+
+function save(){
+ try{localStorage.setItem(STORE,JSON.stringify(state))}
+ catch(e){alert('Could not save data in this browser.')}
+}
+
+function show(id){
+ ['welcome','login','app'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ document.getElementById('headLogin').classList.toggle('hidden',id==='app');
+}
+ async function registerAccount(){
+
+ const name=document.getElementById('username').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const selectedRole=document.getElementById('role').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!name||!email||!password){
+  msg.textContent='Please fill all fields.';
+  return;
+ }
+
+ if(password.length<6){
+  msg.textContent='Password must be at least 6 characters.';
+  return;
+ }
+
+ try{
+  msg.textContent='Creating account...';
+
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+
+  await result.user.updateProfile({
+   displayName:name
+  });
+
+  await db.collection('users').doc(result.user.uid).set({
+   name:name,
+   email:email,
+   role:selectedRole,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  document.getElementById('username').value=name;
+  document.getElementById('role').value=selectedRole;
+
+  login();
+
+ }catch(error){
+  msg.textContent=error.message;
+ }
+ }
+async function registerAccount(){
+ const name=document.getElementById('username').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const selectedRole=document.getElementById('role').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!name||!email||!password){
+  msg.textContent='Please fill all fields.';
+  return;
+ }
+
+ if(password.length<6){
+  msg.textContent='Password must be at least 6 characters.';
+  return;
+ }
+
+ try{
+  msg.textContent='Creating account...';
+
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+
+  await result.user.updateProfile({
+   displayName:name
+  });
+
+  await db.collection('users').doc(result.user.uid).set({
+   name:name,
+   email:email,
+   role:selectedRole,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  document.getElementById('username').value=name;
+document.getElementById('role').value=selectedRole;
+
+login();
+
+ }catch(error){
+  msg.textContent=error.message;
+ }
+}
+
+async function loginAccount(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const msg=document.getElementById('authMessage');
+
+ if(!email||!password){
+  msg.textContent='Enter email and password.';
+  return;
+ }
+
+ try{
+  msg.textContent='Logging in...';
+
+  const result=await auth.signInWithEmailAndPassword(email,password);
+
+  const doc=await db.collection('users').doc(result.user.uid).get();
+
+  if(!doc.exists){
+   msg.textContent='Account profile not found.';
+   return;
+  }
+
+  const data=doc.data();
+
+  document.getElementById('username').value=data.name;
+  document.getElementById('role').value=data.role;
+
+  login();
+
+ }catch(error){
+  msg.textContent=error.message;
+ }
 }
 
 function logout(){
