@@ -302,8 +302,7 @@ const auth = firebase.auth();
 const db = firebase.firestore();
  auth.onAuthStateChanged(user => {
   if (user) {
-    document.getElementById('profileMsg').textContent =
-  'Logged in UID: ' + user.uid;
+    alert('Firebase login detected!');
   } else {
     console.log("No user logged in");
   }
