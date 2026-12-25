@@ -394,15 +394,27 @@ function foodHtml(type){
  </div></div></div>`).join('')||'<p class="note">No foods added yet.</p>';
 }
 
+
 function addFood(type){
  if(role!=='caregiver')return;
+
  let input=document.getElementById(type+'Input');
  let value=input.value.trim();
- if(!value){alert('Please enter a food name.');return}
- 
+
+ if(!value){
+  alert('Please enter a food name.');
+  return;
+ }
+
+ state.foods[type].push(value);
+
  input.value='';
  save();
  render();
+
+ alert('Food added successfully!');
+}
+ 
 }
 
 function editFood(type,index){
