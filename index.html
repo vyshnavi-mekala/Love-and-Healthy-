@@ -437,6 +437,8 @@ async function loginAccount(){
   }
 
   const data=doc.data();
+  console.log('Logged-in role:', data.role);
+console.log('User document exists:', doc.exists);
   role=data.role||'caregiver';
   user=data.name||result.user.displayName||'there';
 
