@@ -711,16 +711,37 @@ function fillProfile(){
  document.getElementById('pNotes').value=state.profile.notes||'';
 }
 
-function saveProfile(){
- state.profile={
+async function saveProfile(){
+ const profile={
   name:document.getElementById('pName').value.trim(),
   age:document.getElementById('pAge').value,
   food:document.getElementById('pFood').value,
   reviewer:document.getElementById('pReviewer').value.trim(),
   notes:document.getElementById('pNotes').value.trim()
  };
+
+ state.profile=profile;
  save();
- document.getElementById('profileMsg').textContent='Profile saved in this browser.';
+
+ const currentUser=auth.currentUser;
+
+ if(!currentUser){
+  document.getElementById('profileMsg').textContent=
+   'Please log in first.';
+  return;
+ }
+
+ try{
+  await db.collection('users').doc(currentUser.uid).set({
+   profile:profile
+  },{merge:true});
+
+  document.getElementById('profileMsg').textContent=
+   'Profile saved successfully in Firebase.';
+ }catch(error){
+  document.getElementById('profileMsg').textContent=
+   'Firebase save failed: '+error.message;
+ }
 }
 
 /* WATER AND SLEEP */
