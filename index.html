@@ -283,7 +283,22 @@ footer{text-align:center;padding:25px;color:#718078;font-size:12px}
  </div>
  <div id="v-connect" class="hidden">
   <h3>Connect Partner 🤝</h3>
-  <p>Connect your Care Partner and Plan Member accounts.</p>
+
+  <p>Enter the other person's account UID.</p>
+
+  <div class="field">
+    <label>Partner UID</label>
+    <input
+      id="partnerUID"
+      type="text"
+      placeholder="Enter partner UID"
+    >
+  </div>
+
+  <button class="btn sm" onclick="savePartnerUID()">
+    Send connection request
+  </button>
+
   <p id="connectStatus" class="note">
     No account connected yet.
   </p>
